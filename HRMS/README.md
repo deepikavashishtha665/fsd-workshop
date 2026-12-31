@@ -28,3 +28,8 @@ flowchart LR
 
 ## Aage kya jodenge
 Update/Delete, Login aur Roles, Leave Management, React Frontend
+## More APIs
+- GET /employees/:id (ek employee)
+- PUT /employees/:id (update)
+- DELETE /employees/:id (delete)
+- GET /employees?department=IT (filter)
