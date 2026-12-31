@@ -31,11 +31,17 @@ app.post("/employees", async (req, res) => {
   }
 });
 
-// list, aur department se filter
+// list, department filter aur name search
 app.get("/employees", async (req, res) => {
   try {
-    const { department } = req.query;
-    res.json(await Employee.find(department ? { department } : {}));
+    const { department, name } = req.query;
+    const filter = {};
+    if (department) filter.department = department;
+    if (name) {
+      const safe = String(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      filter.name = new RegExp(safe, "i");
+    }
+    res.json(await Employee.find(filter));
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -75,6 +81,11 @@ app.delete("/employees/:id", async (req, res) => {
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
+});
+
+// galat route
+app.use((req, res) => {
+  res.status(404).json({ error: "Route nahi mila" });
 });
 
 mongoose
