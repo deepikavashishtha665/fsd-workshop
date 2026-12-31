@@ -18,3 +18,4 @@ mongoose
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server port ${PORT} par chal raha hai`));
+module.exports = app;
