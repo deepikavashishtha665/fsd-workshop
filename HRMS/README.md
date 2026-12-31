@@ -33,3 +33,4 @@ Update/Delete, Login aur Roles, Leave Management, React Frontend
 - PUT /employees/:id (update)
 - DELETE /employees/:id (delete)
 - GET /employees?department=IT (filter)
+- GET /employees?name=test (naam se search)
